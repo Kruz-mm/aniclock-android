@@ -1,0 +1,19 @@
+# Gradle and Android build output
+.gradle/
+.kotlin/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing material stays local
+keystore.properties
+keystore/
+
+# OS files
+.DS_Store
+Thumbs.db

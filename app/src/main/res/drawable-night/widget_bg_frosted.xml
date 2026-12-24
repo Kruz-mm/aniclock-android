@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plain frosted pane: a uniform translucent veil, no decorative shapes.
+     widget updater controls opacity (View alpha) from the Blur setting. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#1E2946" />
+    <corners android:radius="24dp" />
+    <stroke
+        android:width="1dp"
+        android:color="#3DFFFFFF" />
+</shape>

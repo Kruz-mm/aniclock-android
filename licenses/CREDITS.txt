@@ -1,0 +1,33 @@
+aniclock — credits and licenses
+================================
+
+Digit art
+---------
+All pixel-art characters, digits, colons and dots ("aniclock" art) are by
+日下こかげ (Kusaka Kokage) — Twitter/X: @K_KOKAGE
+Source: https://github.com/charlie0129/aniclock (public/s-static, public/m-static,
+public/s-animated). No changes were made to the artwork; PNGs in this staging
+folder are nearest-neighbor upscales (and, for icons/widget previews, crops and
+re-composites) of those GIFs.
+
+Original project
+----------------
+aniclock by charlie0129 — https://github.com/charlie0129/aniclock
+
+Fonts
+-----
+Unbounded (Medium, SemiBold, Bold)
+  Designed by NaN. SIL Open Font License 1.1.
+  Copyright 2022 The Unbounded Project Authors (https://github.com/googlefonts/unbounded)
+  Static TTFs from https://github.com/googlefonts/unbounded (fonts/ttf, commit f3ec432).
+  Google Fonts (ofl/unbounded) currently ships only the variable font; these are
+  the matching static instances from the same upstream repository.
+  License: fonts/OFL-Unbounded.txt
+
+Onest (Regular, Medium, SemiBold, Bold)
+  Designed by Dmitri Voloshin and Andrey Kudryavtsev (Simpals). SIL Open Font License 1.1.
+  Copyright 2021 The Onest Project Authors (https://github.com/simpals/onest)
+  Static TTFs from the official Onest 2.001 release archive:
+  https://github.com/simpals/onest/releases/download/2.001/onest-2.001.zip
+  Google Fonts (ofl/onest) currently ships only the variable font (same version 2.001).
+  License: fonts/OFL-Onest.txt

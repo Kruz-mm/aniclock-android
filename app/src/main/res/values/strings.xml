@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Aniclock</string>
+    <string name="tagline">A clock widget for your home screen</string>
+
+    <string name="preview_caption">This is how the widget looks on your home screen</string>
+    <string name="section_style_digits">Digit style</string>
+    <string name="section_time">Time</string>
+
+    <string name="style_mini">Mini</string>
+    <string name="style_midi">Midi</string>
+    <string name="style_chibi">Chibi</string>
+    <string name="style_a11y">%1$s style</string>
+
+    <string name="toggle_24h_title">24-hour clock</string>
+    <string name="toggle_24h_subtitle">Off shows 12-hour time without AM/PM, like the original</string>
+
+    <string name="background_label">Widget background</string>
+    <string name="background_none">Transparent</string>
+    <string name="background_frosted">Frosted Glass</string>
+    <string name="background_none_desc">The girls sit directly on your wallpaper</string>
+    <string name="background_frosted_desc">Plain matte glass that blurs and mutes wallpaper colors</string>
+    <string name="frost_blur_label">Blur</string>
+    <string name="frost_blur_hint">Real blur in the preview; on the widget it sets how dense the frosted layer is.</string>
+    <string name="widget_fit_note">Stretch the widget on your home screen — the digits scale to fit.</string>
+
+    <string name="zone_row_title">Time zone</string>
+    <string name="zone_row_system">System · %1$s</string>
+    <string name="zone_row_fixed">Fixed · %1$s</string>
+    <string name="zone_change">Change</string>
+    <string name="zone_sheet_title">Time zone</string>
+    <string name="zone_sheet_subtitle">The widget will show %1$s</string>
+    <string name="zone_system_title">Same as device</string>
+    <string name="zone_system_subtitle">System time zone · %1$s</string>
+    <string name="zone_fixed_label">Fixed UTC offset</string>
+    <string name="zone_done">Done</string>
+    <string name="zone_chip_a11y">UTC offset %1$s</string>
+
+    <string name="credits_art">Art: 日下こかげ (@K_KOKAGE)</string>
+    <string name="credits_original">Original: charlie0129/aniclock</string>
+
+    <string name="status_added">Widget already on your home screen</string>
+    <string name="status_not_added">Widget not added yet</string>
+    <string name="action_add_widget">Add widget</string>
+    <string name="action_add_another">Add another widget</string>
+
+    <string name="manual_sheet_title">Add the widget manually</string>
+    <string name="manual_sheet_body">1. Touch and hold an empty spot on your home screen.\n2. Choose Widgets and find Aniclock.\n3. Drag the clock onto the screen and stretch it to the size you like.</string>
+    <string name="manual_sheet_confirm">Got it</string>
+
+    <string name="widget_content_description">Aniclock, %1$s</string>
+    <string name="widget_default_description">Pixel-art clock widget</string>
+</resources>

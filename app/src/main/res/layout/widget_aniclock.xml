@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/w_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent"
+    tools:ignore="ContentDescription">
+
+    <FrameLayout
+        android:id="@+id/w_card"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center">
+
+        <!-- Uniform frosted veil; opacity is set from the Blur setting. -->
+        <ImageView
+            android:id="@+id/w_bg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/widget_bg_frosted"
+            android:importantForAccessibility="no"
+            android:scaleType="fitXY"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/w_content"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="9dp">
+
+            <ImageView
+                android:id="@+id/w_h0"
+                style="@style/WidgetAniclockDigit"
+                android:src="@drawable/ic_midi_1"
+                android:visibility="gone" />
+
+            <ImageView
+                android:id="@+id/w_h1"
+                style="@style/WidgetAniclockDigit"
+                android:src="@drawable/ic_midi_2" />
+
+            <ImageView
+                android:id="@+id/w_c1"
+                style="@style/WidgetAniclockDigit"
+                android:layout_width="20dp"
+                android:src="@drawable/ic_midi_colon" />
+
+            <ImageView
+                android:id="@+id/w_m0"
+                style="@style/WidgetAniclockDigit"
+                android:src="@drawable/ic_midi_3" />
+
+            <ImageView
+                android:id="@+id/w_m1"
+                style="@style/WidgetAniclockDigit"
+                android:src="@drawable/ic_midi_4" />
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

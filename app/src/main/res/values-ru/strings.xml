@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tagline">Виджет часов для главного экрана</string>
+
+    <string name="preview_caption">Так виджет выглядит на главном экране</string>
+    <string name="section_style_digits">Стиль цифр</string>
+    <string name="section_time">Время</string>
+
+    <string name="style_mini">Мини</string>
+    <string name="style_midi">Миди</string>
+    <string name="style_chibi">Чиби</string>
+    <string name="style_a11y">Стиль «%1$s»</string>
+
+    <string name="toggle_24h_title">24-часовой формат</string>
+    <string name="toggle_24h_subtitle">Выключите — 12 часов без AM/PM, как в оригинале</string>
+
+    <string name="background_label">Фон часов</string>
+    <string name="background_none">Без фона</string>
+    <string name="background_frosted">Frosted Glass</string>
+    <string name="background_none_desc">Девушки стоят прямо на обоях</string>
+    <string name="background_frosted_desc">Обычное матовое стекло, которое размывает и приглушает цвета обоев</string>
+    <string name="frost_blur_label">Размытие</string>
+    <string name="frost_blur_hint">В превью — настоящее размытие фона; на виджете задаёт плотность матового слоя.</string>
+    <string name="widget_fit_note">Растяните виджет на главном экране — цифры подстроятся под размер.</string>
+
+    <string name="zone_row_title">Часовой пояс</string>
+    <string name="zone_row_system">Системный · %1$s</string>
+    <string name="zone_row_fixed">Фиксированный · %1$s</string>
+    <string name="zone_change">Изменить</string>
+    <string name="zone_sheet_title">Часовой пояс</string>
+    <string name="zone_sheet_subtitle">Виджет покажет %1$s</string>
+    <string name="zone_system_title">Как на устройстве</string>
+    <string name="zone_system_subtitle">Системный часовой пояс · %1$s</string>
+    <string name="zone_fixed_label">Фиксированный сдвиг от UTC</string>
+    <string name="zone_done">Готово</string>
+    <string name="zone_chip_a11y">Смещение от UTC %1$s</string>
+
+    <string name="credits_art">Арт: 日下こかげ (@K_KOKAGE)</string>
+    <string name="credits_original">Оригинал: charlie0129/aniclock</string>
+
+    <string name="status_added">Виджет уже на главном экране</string>
+    <string name="status_not_added">Виджет пока не добавлен</string>
+    <string name="action_add_widget">Добавить виджет</string>
+    <string name="action_add_another">Добавить ещё один</string>
+
+    <string name="manual_sheet_title">Как добавить виджет вручную</string>
+    <string name="manual_sheet_body">1. Зажмите пустое место на главном экране.\n2. Выберите «Виджеты» и найдите Aniclock.\n3. Перетащите часы на экран и растяните до нужного размера.</string>
+    <string name="manual_sheet_confirm">Понятно</string>
+
+    <string name="widget_content_description">Aniclock, %1$s</string>
+    <string name="widget_default_description">Пиксельный виджет часов</string>
+</resources>
