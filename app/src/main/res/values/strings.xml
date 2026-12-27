@@ -14,6 +14,8 @@
 
     <string name="toggle_24h_title">24-hour clock</string>
     <string name="toggle_24h_subtitle">Off shows 12-hour time without AM/PM, like the original</string>
+    <string name="toggle_leading_zero_title">Leading zero in hours</string>
+    <string name="toggle_leading_zero_subtitle">Show 01:00 instead of 1:00</string>
 
     <string name="background_label">Widget background</string>
     <string name="background_none">Transparent</string>

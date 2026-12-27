@@ -185,6 +185,13 @@ fun AniclockScreen(
                         onCheckedChange = { onSettingsChange(settings.copy(use24Hour = it)) },
                     )
                     SettingDivider()
+                    ToggleRow(
+                        title = stringResource(R.string.toggle_leading_zero_title),
+                        subtitle = stringResource(R.string.toggle_leading_zero_subtitle),
+                        checked = settings.leadingZeroHour,
+                        onCheckedChange = { onSettingsChange(settings.copy(leadingZeroHour = it)) },
+                    )
+                    SettingDivider()
                     TimezoneRow(
                         settings = settings,
                         systemZone = systemZone,

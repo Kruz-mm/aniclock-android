@@ -40,6 +40,7 @@ class AniclockScreenshotTest {
     private fun setScreen(
         settings: ClockSettings = ClockSettings(),
         widgetCount: Int = 0,
+        now: Instant = fixedNow,
     ) {
         composeRule.setContent {
             AniclockTheme {
@@ -50,7 +51,7 @@ class AniclockScreenshotTest {
                 ) {
                     AniclockScreen(
                         settings = settings,
-                        now = fixedNow,
+                        now = now,
                         systemZone = ZoneOffset.UTC,
                         widgetCount = widgetCount,
                         onSettingsChange = {},
@@ -133,6 +134,18 @@ class AniclockScreenshotTest {
             ),
         )
         captureRoot("en_frosted_dense")
+    }
+
+    @Test
+    fun leading_zero_english() {
+        setScreen(
+            settings = ClockSettings(
+                use24Hour = true,
+                leadingZeroHour = true,
+            ),
+            now = Instant.parse("2026-12-24T01:05:00Z"),
+        )
+        captureRoot("en_leading_zero")
     }
 
     @OptIn(ExperimentalRoborazziApi::class)

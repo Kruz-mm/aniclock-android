@@ -107,6 +107,27 @@ class WidgetRenderingTest {
     }
 
     @Test
+    fun leading_zero_keeps_hour_tens_visible_in_widget() {
+        val view = renderWidget(
+            name = "leading_zero",
+            now = Instant.parse("2026-12-24T01:05:00Z"),
+            settings = ClockSettings(
+                style = ClockStyle.MIDI,
+                use24Hour = true,
+                leadingZeroHour = true,
+                background = ClockBackground.NONE,
+                zoneOverrideHours = 0,
+            ),
+        )
+
+        assertEquals("Aniclock, 01:05", view.contentDescription)
+        assertEquals(View.VISIBLE, view.findViewById<View>(R.id.w_h0).visibility)
+        assertEquals(View.VISIBLE, view.findViewById<View>(R.id.w_h1).visibility)
+        assertEquals(View.VISIBLE, view.findViewById<View>(R.id.w_m0).visibility)
+        assertEquals(View.VISIBLE, view.findViewById<View>(R.id.w_m1).visibility)
+    }
+
+    @Test
     fun transparent_widget_renders_digits_without_background() {
         val view = renderWidget(
             name = "transparent",

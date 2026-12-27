@@ -4,7 +4,7 @@ A home-screen clock widget for Android where pixel-art girls hold the digits. Th
 
 The widget shows hours and minutes, refreshes on every minute boundary, and keeps the girls on a transparent background by default. Frosted Glass is an optional, plain matte background with an adjustable blur strength.
 
-**Download:** [Aniclock-1.2.0.apk](https://github.com/Kruz-mm/aniclock-android/releases/latest) · **Original project:** [charlie0129/aniclock](https://github.com/charlie0129/aniclock)
+**Download:** [Aniclock-1.3.0.apk](https://github.com/Kruz-mm/aniclock-android/releases/latest) · **Original project:** [charlie0129/aniclock](https://github.com/charlie0129/aniclock)
 
 | Transparent (default) | Frosted Glass |
 | --- | --- |
@@ -20,7 +20,7 @@ The widget captures above are rendered over a test wallpaper gradient to show ho
 | --- | --- | --- |
 | ![Frosted Glass at Blur 0](docs/screenshots/widget-frosted-clear.png) | ![Frosted Glass at Blur 12](docs/screenshots/widget-frosted.png) | ![Frosted Glass at Blur 25](docs/screenshots/widget-frosted-dense.png) |
 
-More screenshots: [time zone picker](docs/screenshots/app-timezone.png), [Russian UI](docs/screenshots/app-russian.png), [small phone layout](docs/screenshots/app-small-phone.png), [light-theme widget](docs/screenshots/widget-frosted-day.png), [narrow widget](docs/screenshots/widget-narrow.png).
+More screenshots: [leading zero at 01:05](docs/screenshots/app-leading-zero.png), [leading zero on the widget](docs/screenshots/widget-leading-zero.png), [time zone picker](docs/screenshots/app-timezone.png), [Russian UI](docs/screenshots/app-russian.png), [small phone layout](docs/screenshots/app-small-phone.png), [light-theme widget](docs/screenshots/widget-frosted-day.png), [narrow widget](docs/screenshots/widget-narrow.png).
 
 ## Features
 
@@ -30,7 +30,7 @@ More screenshots: [time zone picker](docs/screenshots/app-timezone.png), [Russia
   - **Frosted Glass**: one plain, uniform translucent matte pane with a thin rim and rounded corners. No decorative blobs, highlights or gradients.
 - **Adjustable blur, 0–25 (default 12).** A Blur slider appears when Frosted Glass is selected. In the app preview it controls a real Gaussian blur of the background behind the card. On the home-screen widget the same value controls the density of the frosted veil: 0 is a nearly clear haze (24% opaque), 25 is a dense milky layer (84% opaque).
 - **Three digit art sets:** Mini (`s-static`), Midi (`m-static`) and Chibi (first frame of `s-animated`).
-- **Time:** 24-hour format, or 12-hour format without AM/PM, matching the original widget.
+- **Time:** 24-hour format, or 12-hour format without AM/PM, matching the original widget. An optional **Leading zero in hours** switch pads single-digit hours, so 1:05 becomes 01:05.
 - **Time zone:** follow the device (including daylight saving) or use a fixed UTC offset from UTC−12 to UTC+14.
 - **No seconds, no milliseconds.** The widget refreshes once per minute via `AlarmManager`, with no foreground service, no permanent notification and no overlay permission.
 - **Add from the app:** the "Add widget" button opens the system pin dialog. If the launcher does not support pinning, the app shows manual instructions instead.
@@ -45,15 +45,15 @@ More screenshots: [time zone picker](docs/screenshots/app-timezone.png), [Russia
 | Minimum Android | Android 12 (API 31) |
 | Target SDK | 36 (Android 16) |
 | Package | `dev.kruz.aniclock` |
-| Version | 1.2.0 (versionCode 3) |
+| Version | 1.3.0 (versionCode 4) |
 
 ## Install
 
-1. Download `Aniclock-1.2.0.apk` from the [latest release](https://github.com/Kruz-mm/aniclock-android/releases/latest) or from the root of this repository.
+1. Download `Aniclock-1.3.0.apk` from the [latest release](https://github.com/Kruz-mm/aniclock-android/releases/latest) or from the root of this repository.
 2. Install it over ADB:
 
    ```bash
-   adb install -r Aniclock-1.2.0.apk
+   adb install -r Aniclock-1.3.0.apk
    ```
 
    Or copy the APK to the phone and open it, allowing installation from unknown sources when prompted.
@@ -109,12 +109,12 @@ Without this file, `assembleRelease` produces an unsigned APK.
 ./gradlew testDebugUnitTest
 ```
 
-The suite currently contains 34 tests:
+The suite currently contains 38 tests:
 
-- `ClockLogicTest` covers digit formatting, leading-zero behavior, 12/24-hour conversion, time zones, UTC labels, widget sizing math, the blur-to-veil-opacity mapping and next-minute scheduling.
-- `WidgetRenderingTest` uses Robolectric to create the real `AppWidgetProvider`, apply `RemoteViews`, and verify the transparent background, the Frosted Glass veil size and opacity at different Blur values, light/night drawables, hidden leading zeros, digit centering and alarm scheduling. It also renders the actual widget view to PNG over a test wallpaper.
-- `MainActivityTest` launches the real activity and verifies defaults, style/background persistence, and that the Blur slider appears only for Frosted Glass and saves its value.
-- `AniclockScreenshotTest` renders the Compose UI with Roborazzi in English and Russian, including the Frosted Glass preview at Blur 0, 12 and 25, the time zone sheet, long-scroll layout and a small 360×740 dp phone.
+- `ClockLogicTest` covers digit formatting, leading-zero behavior (including the optional padded hour for 01:05, 00:05 and 12:05), 12/24-hour conversion, time zones, UTC labels, widget sizing math, the blur-to-veil-opacity mapping and next-minute scheduling.
+- `WidgetRenderingTest` uses Robolectric to create the real `AppWidgetProvider`, apply `RemoteViews`, and verify the transparent background, the Frosted Glass veil size and opacity at different Blur values, light/night drawables, hidden and visible leading-zero hour digits, digit centering and alarm scheduling. It also renders the actual widget view to PNG over a test wallpaper.
+- `MainActivityTest` launches the real activity and verifies defaults, style/background persistence, that the Blur slider appears only for Frosted Glass and saves its value, and that the Leading zero switch is persisted.
+- `AniclockScreenshotTest` renders the Compose UI with Roborazzi in English and Russian, including the Frosted Glass preview at Blur 0, 12 and 25, a padded 01:05 preview, the time zone sheet, long-scroll layout and a small 360×740 dp phone.
 
 Rendered test images are written to `app/build/outputs/roborazzi/`. The README screenshots in `docs/screenshots/` come from these renders. Robolectric runs the JVM tests at API 35 because emulating API 36 requires Java 21; the app itself compiles and targets API 36.
 

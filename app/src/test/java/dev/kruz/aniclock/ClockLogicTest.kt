@@ -52,6 +52,31 @@ class ClockLogicTest {
     }
 
     @Test
+    fun `leading zero setting pads single digit hours`() {
+        val oneAm = Instant.parse("2026-12-24T01:05:00Z")
+        val withoutPad = ClockSettings(use24Hour = true).clockFace(oneAm, utc)
+        assertNull(withoutPad.hourTens)
+        assertEquals("1:05", withoutPad.timeText)
+
+        val padded24 = ClockSettings(use24Hour = true, leadingZeroHour = true).clockFace(oneAm, utc)
+        assertEquals("0", padded24.hourTens)
+        assertEquals("01:05", padded24.timeText)
+
+        val padded12 = ClockSettings(use24Hour = false, leadingZeroHour = true).clockFace(oneAm, utc)
+        assertEquals("01:05", padded12.timeText)
+
+        val midnight = Instant.parse("2026-12-24T00:05:00Z")
+        assertEquals(
+            "00:05",
+            ClockSettings(use24Hour = true, leadingZeroHour = true).clockFace(midnight, utc).timeText,
+        )
+        assertEquals(
+            "12:05",
+            ClockSettings(use24Hour = false, leadingZeroHour = true).clockFace(midnight, utc).timeText,
+        )
+    }
+
+    @Test
     fun `fixed offset overrides the device zone`() {
         val instant = Instant.parse("2026-12-24T22:15:00Z")
         val settings = ClockSettings(use24Hour = true, zoneOverrideHours = 3)

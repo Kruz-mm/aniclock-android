@@ -3,10 +3,12 @@ package dev.kruz.aniclock
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performSemanticsAction
 import com.github.takahirom.roborazzi.RobolectricDeviceQualifiers
 import dev.kruz.aniclock.data.ClockBackground
@@ -14,6 +16,7 @@ import dev.kruz.aniclock.data.ClockStyle
 import dev.kruz.aniclock.data.FrostBlur
 import dev.kruz.aniclock.data.SettingsRepository
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -46,6 +49,7 @@ class MainActivityTest {
         assertEquals(ClockBackground.NONE, settings.background)
         assertEquals(FrostBlur.DEFAULT, settings.frostBlur)
         assertTrue(settings.use24Hour)
+        assertFalse(settings.leadingZeroHour)
     }
 
     @Test
@@ -84,5 +88,23 @@ class MainActivityTest {
         }
         composeRule.waitForIdle()
         assertEquals(0, repository.load().frostBlur)
+    }
+
+    @Test
+    fun leading_zero_option_is_persisted() {
+        val repository = SettingsRepository(composeRule.activity)
+
+        // Scroll to the bottom so the row sits clear of the overlaid action bar before tapping.
+        composeRule.onNode(hasScrollAction()).performScrollToIndex(4)
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("Leading zero in hours").performClick()
+        composeRule.waitForIdle()
+
+        assertTrue(repository.load().leadingZeroHour)
+
+        // Tapping the row again turns the option back off.
+        composeRule.onNodeWithText("Leading zero in hours").performClick()
+        composeRule.waitForIdle()
+        assertFalse(repository.load().leadingZeroHour)
     }
 }

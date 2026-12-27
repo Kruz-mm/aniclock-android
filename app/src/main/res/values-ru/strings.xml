@@ -13,6 +13,8 @@
 
     <string name="toggle_24h_title">24-часовой формат</string>
     <string name="toggle_24h_subtitle">Выключите — 12 часов без AM/PM, как в оригинале</string>
+    <string name="toggle_leading_zero_title">Ведущий ноль в часах</string>
+    <string name="toggle_leading_zero_subtitle">Показывать 01:00 вместо 1:00</string>
 
     <string name="background_label">Фон часов</string>
     <string name="background_none">Без фона</string>

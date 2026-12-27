@@ -20,6 +20,7 @@ class SettingsRepository(context: Context) {
         return ClockSettings(
             style = ClockStyle.fromKey(prefs.getString(KEY_STYLE, null)),
             use24Hour = prefs.getBoolean(KEY_USE_24_HOUR, defaults.use24Hour),
+            leadingZeroHour = prefs.getBoolean(KEY_LEADING_ZERO_HOUR, defaults.leadingZeroHour),
             background = background,
             frostBlur = prefs.getInt(KEY_FROST_BLUR, defaults.frostBlur)
                 .coerceIn(FrostBlur.MIN, FrostBlur.MAX),
@@ -33,6 +34,7 @@ class SettingsRepository(context: Context) {
         prefs.edit {
             putString(KEY_STYLE, settings.style.key)
             putBoolean(KEY_USE_24_HOUR, settings.use24Hour)
+            putBoolean(KEY_LEADING_ZERO_HOUR, settings.leadingZeroHour)
             putString(KEY_BACKGROUND, settings.background.key)
             remove(KEY_LEGACY_SHOW_BACKGROUND)
             putInt(KEY_FROST_BLUR, settings.frostBlur.coerceIn(FrostBlur.MIN, FrostBlur.MAX))
@@ -44,6 +46,7 @@ class SettingsRepository(context: Context) {
         const val PREFS_NAME = "aniclock_settings"
         private const val KEY_STYLE = "style"
         private const val KEY_USE_24_HOUR = "use_24_hour"
+        private const val KEY_LEADING_ZERO_HOUR = "leading_zero_hour"
         private const val KEY_BACKGROUND = "background"
         private const val KEY_LEGACY_SHOW_BACKGROUND = "show_background"
         private const val KEY_FROST_BLUR = "frost_blur"

@@ -8,7 +8,7 @@ import java.util.Locale
 
 /**
  * The digits currently shown on the clock. A `null` tens digit means the leading zero is hidden,
- * matching the original aniclock layout.
+ * matching the original aniclock layout. Set [ClockSettings.leadingZeroHour] to keep it.
  */
 data class ClockFace(
     val hourTens: String?,
@@ -48,7 +48,7 @@ fun ClockSettings.clockFace(
     val ones = hour % 10
 
     return ClockFace(
-        hourTens = if (tens == 0) null else tens.toString(),
+        hourTens = if (tens == 0 && !leadingZeroHour) null else tens.toString(),
         hourOnes = ones.toString(),
         minuteTens = (dateTime.minute / 10).toString(),
         minuteOnes = (dateTime.minute % 10).toString(),
